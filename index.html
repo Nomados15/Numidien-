@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rayane.ab | Forex Trader Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="lang-switcher">
+        <button id="lang-btn" onclick="toggleLanguage()">FR</button>
+    </div>
+
+    <main class="portfolio-card">
+        
+        <div class="profile-container">
+            <img src="profile.jpg" alt="Rayane.ab Profile" class="profile-img">
+            <div class="status-badge">
+                <span class="dot"></span> LIVE TRADING
+            </div>
+        </div>
+
+        <header class="branding">
+            <h1 class="name">Rayane.ab</h1>
+            <p class="alias">@Numi.dien</p>
+            <p class="tagline" id="header-tagline">"Trade Gold. Think Smart. Win Big."</p>
+        </header>
+
+        <section class="video-section">
+            <video class="promo-video" controls autoplay muted loop>
+                <source src="video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </section>
+
+        <section class="bio-content text-center">
+            <p id="main-bio" class="main-quote">
+                "Turning Gold into Digital Fortune. Strategy, Precision, and Profit – That's the Numi.dien Way."
+            </p>
+        </section>
+
+        <section class="dashboard">
+            <div class="stat-box">
+                <i class="fa-solid fa-chart-line stat-icon"></i>
+                <h3 id="stat-winrate-title">Win Rate</h3>
+                <p class="stat-value gold-text">87%</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-coins stat-icon"></i>
+                <h3 id="stat-asset-title">Favorite Asset</h3>
+                <p class="stat-value">XAU/USD</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-star stat-icon"></i>
+                <h3 id="stat-rating-title">Client Rating</h3>
+                <p class="stat-value gold-text">4.8 <span class="small-star">★</span></p>
+            </div>
+        </section>
+
+        <footer class="social-links">
+            <a href="https://t.me/+DfMtfxqyX5FiYzJk" target="_blank" class="social-icon telegram" title="Telegram">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
+            <a href="https://www.instagram.com/numi.dien?igsh=MXQ0aTdoZ2d4eGw4dg==" target="_blank" class="social-icon instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.tiktok.com/@numi_dien?_r=1&_t=ZS-97XDCarwczt" target="_blank" class="social-icon tiktok" title="TikTok">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+        </footer>
+
+    </main>
+
+    <script>
+        let currentLang = 'en';
+        
+        const translations = {
+            en: {
+                bio: `"Turning Gold into Digital Fortune. Strategy, Precision, and Profit – That's the Numi.dien Way."`,
+                winrate: "Win Rate",
+                asset: "Preferred Asset",
+                rating: "Client Rating",
+                btn: "FR"
+            },
+            fr: {
+                bio: `"Transformer l'or en opportunités. Suivez la stratégie gagnante de Rayane.ab."`,
+                winrate: "Taux de Réussite",
+                asset: "Actif Préféré",
+                rating: "Évaluation Client",
+                btn: "EN"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'fr' : 'en';
+            
+            // Apply translations dynamically without reload
+            document.getElementById('main-bio').innerText = translations[currentLang].bio;
+            document.getElementById('stat-winrate-title').innerText = translations[currentLang].winrate;
+            document.getElementById('stat-asset-title').innerText = translations[currentLang].asset;
+            document.getElementById('stat-rating-title').innerText = translations[currentLang].rating;
+            document.getElementById('lang-btn').innerText = translations[currentLang].btn;
+        }
+    </script>
+</body>
+</html>
